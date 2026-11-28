@@ -6,7 +6,6 @@ type Props = {
 };
 
 export const TodoItem: React.FC<Props> = ({ todo }) => {
-
   const context = useContext(TodosContext);
 
   if (!context) {
@@ -24,35 +23,32 @@ export const TodoItem: React.FC<Props> = ({ todo }) => {
   } = context;
 
   return (
-
     <div
       data-cy="Todo"
-      className={
-        'todo' + (todo.completed === true ? ' completed' : '')
-      }
+      className={'todo' + (todo.completed === true ? ' completed' : '')}
     >
-        <div className="todo__status-label">
-          <input
-            data-cy="TodoStatus"
-            type="checkbox"
-            checked={todo.completed}
-            className="todo__status"
-            onChange={() => {
-              setTodos(
-                todos.map(element => {
-                  if (todo.id === element.id) {
-                    return {
-                      ...element,
-                      completed: !element.completed,
-                    };
-                  } else {
-                    return element;
-                  }
-                }),
-              );
-            }}
-          />
-        </div>
+      <div className="todo__status-label">
+        <input
+          data-cy="TodoStatus"
+          type="checkbox"
+          checked={todo.completed}
+          className="todo__status"
+          onChange={() => {
+            setTodos(
+              todos.map(element => {
+                if (todo.id === element.id) {
+                  return {
+                    ...element,
+                    completed: !element.completed,
+                  };
+                } else {
+                  return element;
+                }
+              }),
+            );
+          }}
+        />
+      </div>
 
       {todo.id === editTodoId ? (
         <input
@@ -136,17 +132,14 @@ export const TodoItem: React.FC<Props> = ({ todo }) => {
             className="todo__remove"
             data-cy="TodoDelete"
             onClick={() => {
-              setTodos(
-                todos.filter(element => todo.id !== element.id),
-              );
+              setTodos(todos.filter(element => todo.id !== element.id));
               newTodoField.current?.focus();
             }}
           >
             ×
           </button>
         </>
-      )
-      }
-    </div >
+      )}
+    </div>
   );
 };

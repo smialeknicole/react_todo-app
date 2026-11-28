@@ -1,4 +1,10 @@
-import React, { ReactNode, useState, useRef, useEffect, createContext } from 'react';
+import React, {
+  ReactNode,
+  useState,
+  useRef,
+  useEffect,
+  createContext,
+} from 'react';
 
 type TodosContextType = {
   todos: Todo[];
@@ -37,17 +43,18 @@ export const TodosProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <TodosContext.Provider
-    value={{
-      todos,
-      setTodos,
-      filter,
-      setFilter,
-      editTodo,
-      setEditTodo,
-      editTodoId,
-      setEditTodoId,
-      newTodoField,
-      }}>
+      value={{
+        todos,
+        setTodos,
+        filter,
+        setFilter,
+        editTodo,
+        setEditTodo,
+        editTodoId,
+        setEditTodoId,
+        newTodoField,
+      }}
+    >
       {children}
     </TodosContext.Provider>
   );
