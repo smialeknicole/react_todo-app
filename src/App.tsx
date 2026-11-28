@@ -1,6 +1,7 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React, { useState, useContext, useRef } from 'react';
+import React, { useState, useContext } from 'react';
 import { TodosContext } from './TodosContext';
+import { TodoList } from './components/TodoList';
 
 export const App: React.FC = () => {
   const context = useContext(TodosContext);
@@ -9,22 +10,8 @@ export const App: React.FC = () => {
     throw new Error('App must be used within a TodosProvider');
   }
 
-  const { todos, setTodos } = context;
+  const { todos, setTodos, filter, setFilter, newTodoField } = context;
   const [newTodo, setNewTodo] = useState('');
-  const [filter, setFilter] = useState('all');
-  const [editTodo, setEditTodo] = useState('');
-  const [editTodoId, setEditTodoId] = useState<number | null>(null);
-  const newTodoField = useRef<HTMLInputElement>(null);
-
-  const visibleTodos = todos.filter(element => {
-    if (filter === 'active') {
-      return element.completed === false;
-    } else if (filter === 'completed') {
-      return element.completed === true;
-    } else {
-      return true;
-    }
-  });
 
   return (
     <div className="todoapp">
@@ -105,135 +92,7 @@ export const App: React.FC = () => {
           </form>
         </header>
 
-        <section className="todoapp__main" data-cy="TodoList">
-          {visibleTodos.map(todo => {
-            return (
-              <div
-                data-cy="Todo"
-                className={
-                  'todo' + (todo.completed === true ? ' completed' : '')
-                }
-                key={todo.id}
-              >
-                <div className="todo__status-label">
-                  <input
-                    data-cy="TodoStatus"
-                    type="checkbox"
-                    checked={todo.completed}
-                    className="todo__status"
-                    onChange={() => {
-                      setTodos(
-                        todos.map(element => {
-                          if (todo.id === element.id) {
-                            return {
-                              ...element,
-                              completed: !element.completed,
-                            };
-                          } else {
-                            return element;
-                          }
-                        }),
-                      );
-                    }}
-                  />
-                </div>
-
-                {todo.id === editTodoId ? (
-                  <input
-                    data-cy="TodoTitleField"
-                    type="text"
-                    className="todo__title-field"
-                    autoFocus
-                    value={editTodo}
-                    onBlur={() => {
-                      if (editTodo.trim() === '') {
-                        setTodos(
-                          todos.filter(item => {
-                            return item.id !== editTodoId;
-                          }),
-                        );
-                        setEditTodoId(null);
-                      } else {
-                        setTodos(
-                          todos.map(currentTodo => {
-                            if (currentTodo.id === editTodoId) {
-                              return {
-                                ...currentTodo,
-                                title: editTodo.trim(),
-                              };
-                            } else {
-                              return currentTodo;
-                            }
-                          }),
-                        );
-
-                        setEditTodoId(null);
-                      }
-                    }}
-                    onChange={event => setEditTodo(event.target.value)}
-                    onKeyUp={event => {
-                      if (event.key === 'Enter') {
-                        if (editTodo.trim() === '') {
-                          setTodos(
-                            todos.filter(item => {
-                              return item.id !== editTodoId;
-                            }),
-                          );
-                          setEditTodoId(null);
-                        } else {
-                          setTodos(
-                            todos.map(item => {
-                              if (item.id === editTodoId) {
-                                return {
-                                  ...item,
-                                  title: editTodo.trim(),
-                                };
-                              } else {
-                                return item;
-                              }
-                            }),
-                          );
-
-                          setEditTodoId(null);
-                        }
-                      } else if (event.key === 'Escape') {
-                        setEditTodo(todo.title);
-                        setEditTodoId(null);
-                      }
-                    }}
-                  />
-                ) : (
-                  <>
-                    <span
-                      data-cy="TodoTitle"
-                      className="todo__title"
-                      onDoubleClick={() => {
-                        setEditTodoId(todo.id);
-                        setEditTodo(todo.title);
-                      }}
-                    >
-                      {todo.title}
-                    </span>
-
-                    <button
-                      type="button"
-                      className="todo__remove"
-                      data-cy="TodoDelete"
-                      onClick={() => {
-                        setTodos(
-                          todos.filter(element => todo.id !== element.id),
-                        );
-                        newTodoField.current?.focus();
-                      }}
-                    >
-                      ×
-                    </button>
-                  </>
-                )}
-              </div>
-            );
-          })}
-        </section>
+        <TodoList />
 
         {todos.length > 0 && (
           <footer className="todoapp__footer" data-cy="Footer">
